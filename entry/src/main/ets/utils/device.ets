@@ -265,7 +265,29 @@ export const deviceControls: DeviceControlItem[] = [
     w_channel: 66,          // 亮度值
     y_channel: 66,          // 色温值
     type_uuid: 'LIGHT_GROUP'
+  },
+  // 设备26 教学区灯
+  {
+    control_sub_id: "8d623ab85ad9439f8910738bc48d51c8",
+    control_sub_state: '0', // 打开
+    name: '教学区灯',
+    type_uuid: 'inSona_group'
+  },
+  // 设备27 - 通道平板灯
+  {
+    control_sub_id: "b39ef83110374aada64d8dc1b99b6c68",
+    control_sub_state: '0', // 打开
+    name: '通道平板灯',
+    type_uuid: 'inSona_group'
+  },
+  // 设备28 - 实操区灯
+  {
+    control_sub_id: "ad99035d023e4017bc4b546a4a170f14",
+    control_sub_state: '0', // 打开
+    name: '实操区灯',
+    type_uuid: 'inSona_group'
   }
+
 ]
 
 // ==================== 场景模式设备配置 ====================
@@ -289,6 +311,14 @@ export const deviceControls: DeviceControlItem[] = [
  * - 白色光，提供清晰的视觉环境
  */
 export const deviceClass: DeviceControlItem[] = [
+  // 设备24 教学区灯
+  {
+    control_sub_id: "8d623ab85ad9439f8910738bc48d51c8",
+    control_sub_state: '0', // 打开
+    name: '教学区灯',
+    type_uuid: 'inSona_group'
+  },
+
   // 设备24 - 教学区射灯1（全部小灯）
   {
     control_sub_id: "c9b6bf04da8c453ba5b37f7bd1bc8db9",
@@ -336,15 +366,41 @@ export const deviceClass: DeviceControlItem[] = [
  * - 白色光，确保颜色还原准确
  */
 export const exper: DeviceControlItem[] = [
+
+  // 设备26 - 实操区灯
+  {
+    control_sub_id: "ad99035d023e4017bc4b546a4a170f14",
+    control_sub_state: '0', // 打开
+    name: '实操区灯',
+    type_uuid: 'inSona_group'
+  },
+
+  // 设备26 - 通道平板灯
+  {
+    control_sub_id: "b39ef83110374aada64d8dc1b99b6c68",
+    control_sub_state: '0', // 打开
+    name: '通道平板灯',
+    type_uuid: 'inSona_group'
+  },
+  // 设备21 - 实操区环形灯带1
+  {
+    control_sub_id: "420dece3d98e41e8b4bac04cc825d6b2",
+    control_sub_state: '0', // 打开
+    name: '实操区环形灯带1',
+    w_channel: 66,          // 亮度值
+    y_channel: 66,          // 色温值
+    r_channel: 240,         // 红色通道255
+    g_channel: 240,         // 绿色通道255
+    b_channel: 240,         // 蓝色通道255
+    type_uuid: 'LIGHT_GROUP'
+  },
   // 设备22 - 实操区灯带灯组1（包括环形灯带及灯管）
   {
     control_sub_id: "a22b228be3b540638a3af2350982549b",
     control_sub_state: '0', // 打开
     w_channel: 80,          // 亮度值80%
     y_channel: 50,          // 色温值50%
-    r_channel: 255,         // 红色通道255
-    g_channel: 255,         // 绿色通道255
-    b_channel: 255,         // 蓝色通道255
+
     type_uuid: 'LIGHT_GROUP'
   },
   // 设备1 - 实操区射灯灯组1（控制全部小灯）
@@ -376,6 +432,13 @@ export const exper: DeviceControlItem[] = [
  * - 淡蓝色光，营造专业氛围
  */
 export const per: DeviceControlItem[] = [
+  // 设备24 教学区灯
+  {
+    control_sub_id: "8d623ab85ad9439f8910738bc48d51c8",
+    control_sub_state: '0', // 打开
+    name: '教学区灯',
+    type_uuid: 'inSona_group'
+  },
   // 设备24 - 教学区射灯1（全部小灯）
   {
     control_sub_id: "c9b6bf04da8c453ba5b37f7bd1bc8db9",
@@ -453,17 +516,27 @@ export const break1: DeviceControlItem[] = [
     b_channel: 150,         // 蓝色通道150
     type_uuid: 'LIGHT_GROUP'
   },
+  // 设备21 - 实操区环形灯带1
+  {
+    control_sub_id: "420dece3d98e41e8b4bac04cc825d6b2",
+    control_sub_state: '0', // 打开
+    name: '实操区环形灯带1',
+    w_channel: 40,          // 亮度值
+    y_channel: 30,          // 色温值
+    r_channel: 255,         // 红色通道255
+    g_channel: 220,         // 绿色通道255
+    b_channel: 150,         // 蓝色通道255
+    type_uuid: 'LIGHT_GROUP'
+  },
   // 设备22 - 实操区灯带灯组1（包括环形灯带及灯管）
   {
     control_sub_id: "a22b228be3b540638a3af2350982549b",
     control_sub_state: '0', // 打开
     w_channel: 40,          // 亮度值40%
     y_channel: 30,          // 色温值30%
-    r_channel: 255,         // 红色通道255
-    g_channel: 220,         // 绿色通道220
-    b_channel: 150,         // 蓝色通道150
     type_uuid: 'LIGHT_GROUP'
   },
+
   // 设备1 - 实操区射灯灯组1（控制全部小灯）
   {
     control_sub_id: "ed6839e106ae49cdb84d4b920772abd4",
@@ -497,6 +570,28 @@ export const break1: DeviceControlItem[] = [
  * - 通过这5个设备可以控制全部25个设备
  */
 export const turn: DeviceControlItem[] = [
+  // 设备24 教学区灯
+  {
+    control_sub_id: "8d623ab85ad9439f8910738bc48d51c8",
+    control_sub_state: '0', // 打开
+    name: '教学区灯',
+    type_uuid: 'inSona_group'
+  },
+  // 设备26 - 实操区灯
+  {
+    control_sub_id: "ad99035d023e4017bc4b546a4a170f14",
+    control_sub_state: '0', // 打开
+    name: '实操区灯',
+    type_uuid: 'inSona_group'
+  },
+
+  // 设备26 - 通道平板灯
+  {
+    control_sub_id: "b39ef83110374aada64d8dc1b99b6c68",
+    control_sub_state: '0', // 打开
+    name: '通道平板灯',
+    type_uuid: 'inSona_group'
+  },
   // 设备24 - 教学区射灯1（全部小灯）
   {
     control_sub_id: "c9b6bf04da8c453ba5b37f7bd1bc8db9",
@@ -543,6 +638,81 @@ export const turn: DeviceControlItem[] = [
   {
     control_sub_id: "ed6839e106ae49cdb84d4b920772abd4",
     control_sub_state: '0', // 打开
+    name: '实操区射灯灯组 1',
+    w_channel: 66,          // 亮度值66%
+    y_channel: 66,          // 色温值66%
+    type_uuid: 'LIGHT_GROUP'
+  }
+]
+export const turnoff: DeviceControlItem[] = [
+  // 设备24 教学区灯
+  {
+    control_sub_id: "8d623ab85ad9439f8910738bc48d51c8",
+    control_sub_state: '1', // 关闭
+    name: '教学区灯',
+    type_uuid: 'inSona_group'
+  },
+  // 设备26 - 实操区灯
+  {
+    control_sub_id: "ad99035d023e4017bc4b546a4a170f14",
+    control_sub_state: '1', // 关闭
+    name: '实操区灯',
+    type_uuid: 'inSona_group'
+  },
+
+  // 设备26 - 通道平板灯
+  {
+    control_sub_id: "b39ef83110374aada64d8dc1b99b6c68",
+    control_sub_state: '1', // 关闭
+    name: '通道平板灯',
+    type_uuid: 'inSona_group'
+  },
+  // 设备24 - 教学区射灯1（全部小灯）
+  {
+    control_sub_id: "c9b6bf04da8c453ba5b37f7bd1bc8db9",
+    control_sub_state: '1', // 关闭
+    name: '教学区射灯1',
+    w_channel: 66,          // 亮度值66%
+    y_channel: 66,          // 色温值66%
+    type_uuid: 'LIGHT_GROUP'
+  },
+  // 设备25 - 教学区线型灯带1（全部灯管）
+  {
+    control_sub_id: "b4e3359c8c3c420faa81e2b0c7aed1e0",
+    control_sub_state: '1', // 关闭
+    name: '教学区线型灯带1',
+    w_channel: 66,          // 亮度值66%
+    y_channel: 66,          // 色温值66%
+    type_uuid: 'LIGHT_GROUP'
+  },
+  // 设备2 - 氛围灯带
+  {
+    control_sub_id: "6b3f2977496844fd879845645099c5dd",
+    control_sub_state: '1', // 关闭
+    name: '氛围灯带',
+    w_channel: 66,          // 亮度值66%
+    y_channel: 66,          // 色温值66%
+    r_channel: 255,         // 红色通道255
+    g_channel: 255,         // 绿色通道255
+    b_channel: 255,         // 蓝色通道255
+    type_uuid: 'LIGHT_GROUP'
+  },
+  // 设备22 - 实操区灯带灯组1（包括环形灯带及灯管）
+  {
+    control_sub_id: "a22b228be3b540638a3af2350982549b",
+    control_sub_state: '1', // 关闭
+    name: '实操区灯带灯组1',
+    w_channel: 66,          // 亮度值66%
+    y_channel: 66,          // 色温值66%
+    r_channel: 255,         // 红色通道255
+    g_channel: 255,         // 绿色通道255
+    b_channel: 255,         // 蓝色通道255
+    type_uuid: 'LIGHT_GROUP'
+  },
+  // 设备1 - 实操区射灯灯组1（控制全部小灯）
+  {
+    control_sub_id: "ed6839e106ae49cdb84d4b920772abd4",
+    control_sub_state: '1', // 关闭
     name: '实操区射灯灯组 1',
     w_channel: 66,          // 亮度值66%
     y_channel: 66,          // 色温值66%

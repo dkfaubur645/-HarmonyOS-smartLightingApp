@@ -81,6 +81,7 @@ export struct ZDY {
    * @State装饰器表示这是响应式状态变量
    */
   @State selectedDevice: string = ""
+  @State Lighttype:string=""
   
   /**
    * 设备列表数据
@@ -222,6 +223,7 @@ export struct ZDY {
     if (this.deviceList.length > 0) {
       this.deviceIndex = 0
       this.selectedDevice = this.deviceList[0].deviceId
+      this.Lighttype=this.deviceList[0].type
       this.currentBrightness = this.deviceList[0].brightness
       this.currentColorTemperature = this.deviceList[0].colorTemperature
     }
@@ -246,6 +248,7 @@ export struct ZDY {
       this.deviceIndex = 0
       this.selectedDevice = this.deviceList1[0].deviceId
       this.currentBrightness = this.deviceList1[0].brightness
+      this.Lighttype=this.deviceList1[0].type
       this.currentColorTemperature = this.deviceList1[0].colorTemperature
     }
   }
@@ -276,8 +279,9 @@ export struct ZDY {
    * 参数说明：
    * - deviceId: string - 要选择的设备ID
    */
-  private onSelectDevice(deviceId: string) {
+  private onSelectDevice(deviceId: string,type:string) {
     this.selectedDevice = deviceId
+    this.Lighttype=type
     const idx = this.deviceList.findIndex(d => d.deviceId === deviceId)
     if (idx >= 0) {
       this.deviceIndex = idx
@@ -337,7 +341,7 @@ export struct ZDY {
                 // 计算上一个设备的索引（支持循环）
                 this.deviceIndex = (this.deviceIndex - 1 + this.deviceList.length) % this.deviceList.length
                 // 选择上一个设备
-                this.onSelectDevice(this.deviceList[this.deviceIndex].deviceId)
+                this.onSelectDevice(this.deviceList[this.deviceIndex].deviceId,this.deviceList[this.deviceIndex].type)
               })
             
             // 空白占位符
@@ -351,7 +355,7 @@ export struct ZDY {
                 // 计算下一个设备的索引（支持循环）
                 this.deviceIndex = (this.deviceIndex + 1) % this.deviceList.length
                 // 选择下一个设备
-                this.onSelectDevice(this.deviceList[this.deviceIndex].deviceId)
+                this.onSelectDevice(this.deviceList[this.deviceIndex].deviceId,this.deviceList[this.deviceIndex].type)
               })
           }
           .width('100%')                     // 设置宽度为100%
@@ -392,7 +396,7 @@ export struct ZDY {
                 // 检查索引是否在有效范围内
                 if (i >= 0 && i < this.deviceList.length) {
                   this.deviceIndex = i                                    // 更新设备索引
-                  this.onSelectDevice(this.deviceList[i].deviceId)       // 选择对应设备
+                  this.onSelectDevice(this.deviceList[i].deviceId,this.deviceList[this.deviceIndex].type)       // 选择对应设备
                 }
               })
           }
@@ -621,14 +625,19 @@ export struct ZDY {
    */
   private async turnOnLight() {
     try {
-      // 真实接口：state '0' 表示打开
-      await HttpUtil.getInstance().setLightBrightness(
-        `${this.URL}${this.url2}`,
-        this.defaultBrightness,
-        this.defaultColorTemperature,
-        '0',
-        this.selectedDevice
-      )
+      if(this.Lighttype==='inSona_group'){
+        await HttpUtil.getInstance().setDeviceStateOnly( `${this.URL}${this.url2}`,'0', this.selectedDevice)
+      }else{
+        // 真实接口：state '0' 表示打开
+        await HttpUtil.getInstance().setLightBrightness(
+          `${this.URL}${this.url2}`,
+          this.defaultBrightness,
+          this.defaultColorTemperature,
+          '0',
+          this.selectedDevice
+        )
+      }
+
       // 更新本地状态
       this.deviceStatus.set(this.selectedDevice, true)
       // 触发UI更新
@@ -648,14 +657,18 @@ export struct ZDY {
    */
   private async turnOffLight() {
     try {
-      // 真实接口：state '1' 表示关闭
-      await HttpUtil.getInstance().setLightBrightness(
-        `${this.URL}${this.url2}`,
-        this.defaultBrightness,
-        this.defaultColorTemperature,
-        '1',
-        this.selectedDevice
-      )
+      if(this.Lighttype==='inSona_group'){
+        await HttpUtil.getInstance().setDeviceStateOnly( `${this.URL}${this.url2}`,'1', this.selectedDevice)
+      }else{
+        // 真实接口：state '1' 表示关闭
+        await HttpUtil.getInstance().setLightBrightness(
+          `${this.URL}${this.url2}`,
+          this.defaultBrightness,
+          this.defaultColorTemperature,
+          '1',
+          this.selectedDevice
+        )
+      }
       // 更新本地状态
       this.deviceStatus.set(this.selectedDevice, false)
       // 触发UI更新
@@ -675,18 +688,23 @@ export struct ZDY {
    */
   private async turnOnAll() {
     try {
-      // 遍历5个控制设备
+      // 遍历8个控制设备
       for (const d of this.deviceList1) {
-        // 调用HTTP工具类开启设备
-        await HttpUtil.getInstance().setLightBrightness(
-          `${this.URL}${this.url2}`,
-          this.defaultBrightness,
-          this.defaultColorTemperature,
-          '0',  // '0'表示开启
-          d.deviceId
-        )
+        // 调用HTTP工具类关闭设备
+        if(d.type==='inSona_group'){
+          await HttpUtil.getInstance().setDeviceStateOnly( `${this.URL}${this.url2}`,'0', d.deviceId)
+        }else{
+          await HttpUtil.getInstance().setLightBrightness(
+            `${this.URL}${this.url2}`,
+            this.defaultBrightness,
+            this.defaultColorTemperature,
+            '0',  // '0'表示打开
+            d.deviceId
+          )
+        }
+
         // 更新本地状态
-        this.deviceStatus1.set(d.deviceId, true)
+        this.deviceStatus1.set(d.deviceId, false)
       }
       // 触发UI更新
       this.deviceStatus1 = new Map(this.deviceStatus1)
@@ -705,16 +723,21 @@ export struct ZDY {
    */
   private async turnOffAll() {
     try {
-      // 遍历5个控制设备
+      // 遍历8个控制设备
       for (const d of this.deviceList1) {
         // 调用HTTP工具类关闭设备
-        await HttpUtil.getInstance().setLightBrightness(
-          `${this.URL}${this.url2}`,
-          this.defaultBrightness,
-          this.defaultColorTemperature,
-          '1',  // '1'表示关闭
-          d.deviceId
-        )
+        if(d.type==='inSona_group'){
+              await HttpUtil.getInstance().setDeviceStateOnly( `${this.URL}${this.url2}`,'1', d.deviceId)
+        }else{
+          await HttpUtil.getInstance().setLightBrightness(
+            `${this.URL}${this.url2}`,
+            this.defaultBrightness,
+            this.defaultColorTemperature,
+            '1',  // '1'表示关闭
+            d.deviceId
+          )
+        }
+
         // 更新本地状态
         this.deviceStatus1.set(d.deviceId, false)
       }
